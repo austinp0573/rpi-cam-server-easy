@@ -1,0 +1,14 @@
+[Unit]
+Description=Simple Camera Server
+After=network.target
+
+[Service]
+Type=simple
+User=austin
+WorkingDirectory=/home/austin/code/rpi/cam-server-easy
+ExecStart=/home/austin/code/rpi/cam-server-easy/venv/bin/python3 /home/austin/code/rpi/cam-server-easy/camera_server.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
